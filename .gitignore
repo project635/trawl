@@ -1,0 +1,7 @@
+# generated at build/run time
+wordlists/trawl-merged.txt
+wordlists/trawl-master.txt
+wordlists/corpora/
+iso/kali-live-build/
+iso/*.iso
+*.log
