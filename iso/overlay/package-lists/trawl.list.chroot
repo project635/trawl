@@ -1,0 +1,40 @@
+# Trawl :: package list baked into trawl.iso (live-build, *.list.chroot)
+# Kept to a focused pentest/wireless/cracking loadout so the build stays
+# reasonable. Swap kali-linux-default -> kali-linux-large (or -everything)
+# for a bigger set; expect a much larger ISO and longer build.
+
+# base desktop + default Kali toolset
+kali-linux-default
+
+# wireless + password metapackages (cover most of the kit)
+kali-tools-wireless
+kali-tools-passwords
+
+# wireless auditing (beginner-friendly front-ends + the engines)
+airgeddon
+wifite
+aircrack-ng
+hcxtools
+hcxdumptool
+reaver
+bully
+kismet
+
+# password / hash cracking
+hashcat
+hashcat-utils
+john
+hydra
+crunch
+cewl
+ophcrack
+rainbowcrack
+
+# wordlists (SecLists + rockyou live inside the image for make-master.sh)
+seclists
+wordlists
+
+# recon / traffic / web
+bettercap
+wireshark
+nmap

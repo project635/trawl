@@ -1,0 +1,27 @@
+#!/bin/sh
+# Trawl :: chroot hook — runs inside the live filesystem during the build.
+# Makes the baked-in tooling ready to use on first boot.
+set -e
+
+TRAWL=/usr/share/trawl/wordlists
+
+# make the Trawl scripts executable in the image
+if [ -d "$TRAWL" ]; then
+  chmod +x "$TRAWL"/*.sh 2>/dev/null || true
+  chmod +x "$TRAWL"/*.py 2>/dev/null || true
+fi
+
+# convenience symlink so the kit is easy to find: ~/trawl on the live user
+if [ -d /root ]; then
+  ln -sf /usr/share/trawl /root/trawl 2>/dev/null || true
+fi
+if [ -d /home/kali ]; then
+  ln -sf /usr/share/trawl /home/kali/trawl 2>/dev/null || true
+fi
+
+# pre-decompress rockyou so make-master.sh finds rockyou.txt directly
+if [ -f /usr/share/wordlists/rockyou.txt.gz ] && [ ! -f /usr/share/wordlists/rockyou.txt ]; then
+  gunzip -k /usr/share/wordlists/rockyou.txt.gz 2>/dev/null || true
+fi
+
+echo "trawl: chroot hook complete"
