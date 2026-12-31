@@ -13,6 +13,7 @@ A live ISO (Kali under the hood) that already contains:
 - the Trawl base wordlist (54,791 entries) + `probable-10k.txt`, at `/usr/share/trawl/wordlists/`
 - `make-master.sh`, `generate_base.py`, `make_probable.py`, `merge.sh`, `fetch-wordlists.sh`
 - the wireless + cracking loadout (airgeddon, wifite, aircrack-ng, hashcat, John, Ophcrack, hcxtools, reaver, SecLists, rockyou, …) — see `overlay/package-lists/trawl.list.chroot`
+- **Seine** — project635's own guided WiFi auditor — built from its repo and installed **alongside** airgeddon/wifite (see below)
 - the Trawl boot splash
 - rockyou pre-decompressed, and a `~/trawl` shortcut, so `make-master.sh` runs with no setup
 
@@ -52,6 +53,21 @@ The finished `trawl.iso` is self-contained. You can:
 - flash it to its own dedicated USB (`dd`, Ventoy, or balenaEtcher).
 
 Nothing here overwrites the current Ventoy setup — this is a separate artifact.
+
+## Seine (bundled alongside)
+
+Seine is your own WiFi auditor (`project635/seine`) and the ISO installs it
+**next to** airgeddon/wifite — you choose which to use at run time. The build
+treats Seine's repo as the source of truth: `build.sh` clones it, runs
+`packaging/deb/build-deb.sh` to produce `seine_<version>_all.deb`, and drops
+that into `packages.chroot`, so live-build installs it and its wireless
+dependencies during the build. Nothing is vendored here, so a new Seine release
+is picked up automatically on the next ISO build. Point at a fork/branch with
+`SEINE_REPO=... sudo ./build.sh` if needed.
+
+On the Ventoy stick (not the ISO), the same `.deb` already lives at
+`D:\trawl\seine\seine_0.2.0_all.deb` — install it in the live session with
+`sudo apt install ./seine_0.2.0_all.deb`.
 
 ## How this fits the repo
 

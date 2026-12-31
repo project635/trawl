@@ -38,3 +38,7 @@ wordlists
 bettercap
 wireshark
 nmap
+
+# NOTE: Seine (project635's own WiFi auditor) is NOT listed here — it's a
+# custom .deb, so build.sh builds it from the Seine repo and installs it via
+# packages.chroot. It sits ALONGSIDE airgeddon/wifite above, not replacing them.

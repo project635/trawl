@@ -75,6 +75,22 @@ if [ -f "$SPLASH" ]; then
   done
 fi
 
+# 5b) Seine — build its .deb from its own repo (source of truth) and drop it
+#     into packages.chroot so live-build installs it + its wireless deps.
+#     Installed ALONGSIDE airgeddon/wifite, not replacing them.
+echo "[trawl] building Seine .deb from project635/seine..."
+SEINE_SRC="$ISO_DIR/seine-src"
+SEINE_REPO="${SEINE_REPO:-https://github.com/project635/seine}"
+if [ ! -d "$SEINE_SRC/.git" ]; then
+  git clone --depth 1 "$SEINE_REPO" "$SEINE_SRC"
+else
+  git -C "$SEINE_SRC" pull --ff-only || true
+fi
+( cd "$SEINE_SRC" && bash packaging/deb/build-deb.sh )
+mkdir -p "$COMMON/packages.chroot"
+cp "$SEINE_SRC"/packaging/deb/seine_*.deb "$COMMON/packages.chroot/"
+echo "[trawl] Seine .deb staged into packages.chroot (installs alongside the rest)."
+
 # 6) build
 echo "[trawl] starting live-build (this takes a while)..."
 cd "$WORK"
