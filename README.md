@@ -98,7 +98,7 @@ called out where they exist.
 | Traffic analysis | **Wireshark**, tcpdump, Bettercap (web UI) |
 | Web app | **OWASP ZAP**, Burp Suite, sqlmap, Nikto, ffuf, Gobuster, wpscan |
 | Exploitation | Metasploit Framework, **searchsploit** (Exploit-DB) |
-| Wireless | **airgeddon**, Wifite, aircrack-ng suite, Kismet, hcxdumptool/hcxtools, Reaver/Bully |
+| Wireless | **airgeddon**, **Seine** (project635's own, alongside), Wifite, aircrack-ng suite, Kismet, hcxdumptool/hcxtools, Reaver/Bully |
 | Password / hash | **hashcat**, John the Ripper, Hydra, **Ophcrack** (rainbow/LM-NTLM), RainbowCrack |
 | Wordlists | **SecLists**, trawl-base (this repo), CeWL, crunch |
 | Post-exploitation | CrackMapExec, LinPEAS/WinPEAS, mimikatz, impacket |
@@ -123,6 +123,14 @@ numbers instead of memorizing flags. Full cracking detail is in
 > Reality check on "brute force": WPA2 keyspace is too large to brute directly.
 > Real wireless auditing = capture the handshake, then dictionary + rules
 > offline. So the wireless half and the wordlist half are the same job.
+
+**Seine (alongside airgeddon).** Trawl also ships Seine — project635's own
+guided WiFi auditor (one-key Auto-Pwn: scan, PMKID, handshake, WPS Pixie-Dust,
+cracking handoff, Easy/Pro TUI). It sits next to airgeddon/wifite, not instead
+of them. On the stick it's at `seine/seine_0.2.0_all.deb` — install in the live
+session with `sudo apt install ./seine_0.2.0_all.deb && seine doctor`. The
+standalone `trawl.iso` (see the `iso-build` branch) bakes Seine in from its repo
+automatically. Seine's own source lives at `project635/seine`.
 
 ## 6. Password cracking
 
